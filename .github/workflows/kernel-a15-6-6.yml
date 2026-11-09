@@ -51,11 +51,21 @@ on:
         required: true
         type: boolean
         default: true
+      cancel_ksu:
+        description: "禁用 KernelSU"
+        required: true
+        type: boolean
+        default: false
       cancel_susfs:
         description: "禁用 SUSFS"
         required: true
         type: boolean
         default: false
+      fix_unicode:
+        description: "修复 Unicode 绕过问题"
+        required: true
+        type: boolean
+        default: true
       supp_op:
         description: "启用一加 8E 支持"
         required: false
@@ -90,6 +100,12 @@ on:
         type: boolean
       supp_op:
         required: false
+        type: boolean
+      cancel_ksu:
+        required: false
+        type: boolean
+      fix_unicode:
+        required: true
         type: boolean
       called_from_main:
         description: "是否从 main.yml 调用（内部使用）"
@@ -135,7 +151,9 @@ jobs:
       use_bbg: ${{ inputs.use_bbg }}
       use_kpm: ${{ inputs.use_kpm }}
       supp_op: ${{ inputs.supp_op || false }}
+      enable_ksu: ${{ !inputs.cancel_ksu }}
       enable_susfs: ${{ !inputs.cancel_susfs }}
+      fix_unicode: ${{ inputs.fix_unicode }}
 
   # 仅在直接触发时运行，从 main.yml 调用时跳过
   get-ksu-manager:
